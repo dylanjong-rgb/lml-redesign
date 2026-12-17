@@ -1,3 +1,4 @@
+const home = new URL('.', document.currentScript.src); // the folder of this file
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const desktop = matchMedia('(min-width: 1100px)');
@@ -65,70 +66,13 @@ desktop.addEventListener('change', () => {
   openItem(null);
   setPanel(false);
 });
-
-// Hero. The progress bar is the timer: when it is full, the next slide comes in.
-const hero = $('.hero');
-if (hero) {
-  const photos = $$('.hero__photo', hero);
-  const slides = $$('.hero__slide', hero);
-  const pause = $('[data-pause]', hero);
-  const bars = $$('.hero__bars button', hero).filter(button => button !== pause);
-  let current = 0;
-
-  function showSlide(next) {
-    if (next === current) return;
-    photos.forEach((photo, i) => {
-      photo.classList.toggle('was-active', i === current);
-      photo.classList.toggle('is-active', i === next);
-      photo.classList.remove('is-entering');
-      photo.replaceChildren();
-    });
-    if (!calm.matches) {
-      const photo = photos[next];
-      photo.classList.add('is-entering');
-      for (let i = 0; i < 7; i++) {
-        const strip = document.createElement('i');
-        strip.style.setProperty('--i', i);
-        photo.append(strip);
-      }
-      photo.lastChild.addEventListener('animationend', () => {
-        photo.classList.remove('is-entering');
-        photo.replaceChildren();
-      });
-    }
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === next);
-      slide.inert = i !== next;
-    });
-    bars.forEach((bar, i) => {
-      if (i === next) bar.setAttribute('aria-current', 'true');
-      else bar.removeAttribute('aria-current');
-    });
-    current = next;
-  }
-  bars.forEach((bar, i) => {
-    bar.addEventListener('click', () => showSlide(i));
-    bar.addEventListener('animationend', () => showSlide((current + 1) % slides.length));
-  });
-  // It waits while someone reads, uses the keyboard, pauses it, or has scrolled past.
-  const reasons = new Set();
-  function wait(reason, on) {
-    if (on) reasons.add(reason);
-    else reasons.delete(reason);
-    hero.classList.toggle('is-paused', reasons.size > 0);
-  }
-  const reading = $('.hero__slides', hero);
-  reading.addEventListener('pointerenter', event => wait('hover', event.pointerType === 'mouse'));
-  reading.addEventListener('pointerleave', () => wait('hover', false));
-  hero.addEventListener('focusin', event => wait('focus', event.target.matches(':focus-visible')));
-  hero.addEventListener('focusout', () => wait('focus', false));
-  pause.addEventListener('click', () => {
-    const on = pause.getAttribute('aria-pressed') !== 'true';
-    pause.setAttribute('aria-pressed', on);
-    wait('button', on);
-  });
-  new IntersectionObserver(entries => wait('away', !entries.at(-1).isIntersecting)).observe(hero);
-}
+// A link to a part of the same page does not load a new page, so the menu closes itself.
+nav.addEventListener('click', event => {
+  const link = event.target.closest('.nav__menu a');
+  if (!link || link.pathname !== location.pathname) return;
+  setPanel(false);
+  openItem(null);
+});
 
 // Event cards: the one pointed at or focused opens.
 const events = $$('.event');
@@ -161,7 +105,11 @@ const seen = new IntersectionObserver(entries => entries.forEach(entry => {
   entry.target.classList.add('is-seen');
   seen.unobserve(entry.target);
 }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
-$$('[data-reveal], [data-open]').forEach(part => seen.observe(part));
+$$('[data-reveal], [data-open]').forEach(part => {
+  // A very tall part would stay empty for a long scroll, so it shows at once.
+  if (part.offsetHeight > innerHeight * 1.5) part.classList.add('is-seen');
+  else seen.observe(part);
+});
 
 // About heading: words light up while scrolling. The round photo drifts slightly.
 const heading = $('[data-words]');
@@ -199,8 +147,26 @@ const dialog = $('#search');
 const form = $('[data-search-form]', dialog);
 const statusLine = $('.search__status', dialog);
 const results = $('.search__results', dialog);
-// Pages already in the new style; every other result opens the original page.
-const rebuilt = ['index.html', 'the-department.html', 'programmes.html', 'people.html', 'research.html', 'news.html', 'resources.html', 'contact-us.html'];
+// Pages that moved when short pages were joined.
+const moved = {
+  'about/head-message.html': 'head-message.html',
+  'about/milestones.html': 'milestones.html',
+  'about/partnerships.html': 'partnerships.html',
+  'programmes/undergraduate.html': 'programmes.html#undergraduate',
+  'programmes/taught-postgraduate.html': 'programmes.html#taught-postgraduate',
+  'programmes/research-postgraduate.html': 'programmes.html#research-postgraduate',
+  'programmes/pdp-minors.html': 'programmes.html#professional-development-programmes-pdp',
+  'people/honorary-adjunct.html': 'people.html#honorary-adjunct',
+  'people/administrative-support.html': 'people.html#administrative-support',
+  'people/research-project.html': 'people.html#research-project',
+  'research/knowledge-transfer.html': 'knowledge-transfer.html',
+  'research/funding.html': 'funding.html',
+  'research/facilities.html': 'facilities.html',
+  'news/media-coverage.html': 'media-coverage.html',
+  'resources/downloads.html': 'downloads.html',
+  'resources/guidelines.html': 'guidelines.html',
+  'resources/galleries.html': 'galleries.html',
+};
 let index;
 
 $('[data-search-open]').addEventListener('click', () => {
@@ -223,7 +189,7 @@ form.addEventListener('submit', async event => {
   statusLine.textContent = 'Searching…';
   try {
     if (!index) {
-      const response = await fetch('../lml/search-index.json');
+      const response = await fetch(new URL('../lml/search-index.json', home));
       if (!response.ok) throw new Error('Search index could not be loaded.');
       index = await response.json();
     }
@@ -241,7 +207,8 @@ form.addEventListener('submit', async event => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     const file = page.path.replace('/lml-redesign/lml/', '');
-    link.href = rebuilt.includes(file) ? file : `../lml/${file}`;
+    link.href = new URL(moved[file] || file, home);
+    link.addEventListener('click', () => dialog.close());
     link.textContent = page.title;
     const excerpt = document.createElement('p');
     const start = Math.max(0, page.text.toLowerCase().indexOf(terms[0]) - 55);
@@ -250,6 +217,19 @@ form.addEventListener('submit', async event => {
     return item;
   }));
 });
+
+// Home: the large search box shows its results in the same search window.
+$('[data-finder]')?.addEventListener('submit', event => {
+  event.preventDefault();
+  dialog.showModal();
+  form.elements.q.value = event.target.elements.q.value;
+  form.requestSubmit();
+});
+
+// Funding: on desktop one scheme always stays chosen, because its card fills the right side.
+$$('[data-schemes] summary').forEach(summary => summary.addEventListener('click', event => {
+  if (desktop.matches && summary.parentElement.open) event.preventDefault();
+}));
 
 // "On this page" box: always open on desktop, closed at first on smaller screens.
 const widgets = document.querySelectorAll('[data-widget]');
@@ -302,4 +282,67 @@ if (directory) {
   directory.addEventListener('input', filter);
   directory.addEventListener('submit', event => { event.preventDefault(); filter(); });
   filter();
+}
+
+// People: the staff groups share one page. The address says which one is shown.
+const panels = $$('[data-panel]');
+if (panels.length) {
+  const tabs = $$('.subnav a, .nav__menu a').filter(link => link.pathname === location.pathname);
+  const first = panels[0].id;
+  const showPanel = () => {
+    const chosen = panels.find(panel => panel.id === location.hash.slice(1)) || panels[0];
+    panels.forEach(panel => panel.classList.toggle('is-on', panel === chosen));
+    tabs.forEach(link => {
+      if ((link.hash.slice(1) || first) === chosen.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  tabs.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.hash || location.pathname);
+    showPanel();
+    if (!link.closest('.subnav')) scrollTo({top: 0});
+  }));
+  addEventListener('popstate', showPanel);
+  showPanel();
+}
+
+// Photo viewer: one gallery at a time, with previous and next.
+const galleries = $$('[data-gallery]');
+if (galleries.length) {
+  const symbol = (name, size) => `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label', 'Photo viewer');
+  viewer.innerHTML = `<div class="viewer__top"><p role="status"></p><button class="icon-button" type="button" data-close aria-label="Close photo">${symbol('close', 26)}</button></div>
+    <img alt="">
+    <div class="viewer__nav"><button class="icon-button icon-button--back" type="button" data-step="-1" aria-label="Previous photo">${symbol('arrow', 20)}</button><button class="icon-button" type="button" data-step="1" aria-label="Next photo">${symbol('arrow', 20)}</button></div>`;
+  document.body.append(viewer);
+  let set = [];
+  let at = 0;
+  const showPhoto = next => {
+    at = (next + set.length) % set.length;
+    const name = set[at].getAttribute('aria-label').replace('View photo: ', '');
+    $('img', viewer).src = set[at].dataset.full;
+    $('img', viewer).alt = name;
+    $('p', viewer).textContent = `${at + 1} / ${set.length} · ${name}`;
+  };
+  galleries.forEach(gallery => {
+    const photos = $$('[data-full]', gallery);
+    photos.forEach((photo, i) => photo.addEventListener('click', () => {
+      set = photos;
+      showPhoto(i);
+      viewer.showModal();
+    }));
+  });
+  viewer.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.dataset.step) showPhoto(at + Number(button.dataset.step));
+    else if (button || event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showPhoto(at - 1);
+    if (event.key === 'ArrowRight') showPhoto(at + 1);
+  });
 }
