@@ -1,0 +1,49 @@
+/*
+ * EdU theme foundations: spacing, type scale, radius, shadow and layout.
+ * Proposal 2026-10-09 (to be confirmed with Seemon before templates adopt it).
+ * Colours live in colors.css. Values are taken from what the templates already use
+ * most often, so adopting them changes little visually.
+ */
+:root {
+  /* Spacing: 4px base. Use these for padding, margins and gaps. */
+  --edu-space-2xs: 4px;   /* icon to label, tight inline gaps */
+  --edu-space-xs: 8px;    /* between a heading and its meta line */
+  --edu-space-sm: 12px;   /* inside small controls, list rows */
+  --edu-space-md: 16px;   /* card padding on mobile, between paragraphs */
+  --edu-space-lg: 24px;   /* card padding, grid gaps */
+  --edu-space-xl: 32px;   /* page gutter on desktop, between blocks in a section */
+  --edu-space-2xl: 48px;  /* between sections on mobile */
+  --edu-space-3xl: 64px;  /* between sections on desktop */
+  --edu-space-4xl: 96px;  /* hero and large bands */
+
+  /* Type scale: 9 steps. Line heights pair with each step. */
+  --edu-text-xs: 12px;   --edu-leading-xs: 1.5;   /* captions, meta, labels */
+  --edu-text-sm: 14px;   --edu-leading-sm: 1.6;   /* secondary text, buttons */
+  --edu-text-md: 16px;   --edu-leading-md: 1.7;   /* body */
+  --edu-text-lg: 18px;   --edu-leading-lg: 1.6;   /* lead paragraph */
+  --edu-text-xl: 20px;   --edu-leading-xl: 1.45;  /* card and list titles */
+  --edu-text-2xl: 24px;  --edu-leading-2xl: 1.35; /* component heading */
+  --edu-text-3xl: 32px;  --edu-leading-3xl: 1.25; /* section heading */
+  --edu-text-4xl: 40px;  --edu-leading-4xl: 1.15; /* page title on tablet */
+  --edu-text-5xl: 48px;  --edu-leading-5xl: 1.1;  /* page title, hero */
+
+  /* Corner radius: 3 steps. */
+  --edu-radius-sm: 4px;     /* tags, inputs, small buttons */
+  --edu-radius-md: 8px;     /* cards, panels, images */
+  --edu-radius-full: 999px; /* pills, avatars, round buttons */
+
+  /* Shadow: 3 steps, used sparingly. */
+  --edu-shadow-sm: 0 1px 2px rgb(0 0 0 / .06);
+  --edu-shadow-md: 0 4px 14px rgb(0 0 0 / .08);
+  --edu-shadow-lg: 0 10px 30px rgb(0 0 0 / .12);
+
+  /* Layout */
+  --edu-content-max: 1200px;  /* widest content column */
+  --edu-reading-max: 760px;   /* long text and guided pages */
+  --edu-gutter: 32px;         /* left/right page edge on desktop: header, headings and content share it */
+}
+@media (max-width: 900px) { :root { --edu-gutter: 24px; } }
+@media (max-width: 600px) { :root { --edu-gutter: 16px; } }
+
+/* 1126-FO-04: standard reading text, Theme 1 only; the document root stays 16px. */
+:root:is(:not([data-direction]),[data-direction="one"]):is(:not([data-theme]),[data-theme="one"]){--edu-text-md:18px;--edu-leading-md:1.7}

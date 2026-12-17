@@ -1,0 +1,424 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+/* Theme 3 uses the existing component markup. Academic references inform the
+   programme hierarchy, research references the figures and deadlines, and
+   administrative references the task links and resource lists. */
+:root[data-direction="three"] {
+  --t3-paper: #f6f8f6;
+  --t3-title-size: clamp(32px, 4vw, 52px);
+  --t3-section-size: clamp(24px, 2.6vw, 32px);
+  --t3-item-size: 20px;
+  --t3-body-size: 18px;
+  --t3-meta-size: 13px;
+  --t3-section-space: clamp(48px, 6vw, 80px);
+  --t3-ink: #172821;
+  --t3-muted: #52635a;
+  --t3-rule: #d4dcd4;
+  --t3-deep: #12382a;
+  --t3-display: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --edu-font-body: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --t3-gutter: clamp(20px, 4vw, 52px);
+}
+
+:root[data-direction="three"] :is(.site, .site-canvas, .site-header) {
+  color: var(--t3-ink);
+  background: #fff;
+}
+
+:root[data-direction="three"] :is(.site-title, .homepage-title, .site-section > h3, .rich h2, .rich h3, .article-copy h3, .feature-card h2, .cta-band h3, .cta-light h2, .inner-banner--plain h1, .content-card h3, .faq-columns h2) {
+  font-family: var(--t3-display);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* Signature on white with a navigation band underneath. */
+:root[data-direction="three"] :is(.header-v1, .header-v2) {
+  border-top: 4px solid var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.header-v1, .header-v2, .header-v3) .site-header {
+  padding: 22px var(--t3-gutter) !important; /* Override the existing header and phone specimen padding. */
+  border-color: var(--t3-rule);
+}
+
+:root[data-direction="three"] .site-header .site-logo {
+  width: auto;
+  height: 70px;
+  max-width: 100%;
+  object-fit: contain;
+  flex: none;
+}
+
+:root[data-direction="three"] .site-dept {
+  border-color: var(--t3-rule);
+  color: var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.header-v1, .header-v2) .site-nav {
+  justify-content: flex-start;
+  color: var(--t3-deep);
+  background: var(--t3-paper);
+  border-bottom: 1px solid var(--t3-rule);
+  padding-inline: var(--t3-gutter);
+}
+
+:root[data-direction="three"] .site-nav span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  :root[data-direction="three"] .site-header .site-logo { height: 56px; }
+}
+
+@media (max-width: 900px) {
+  :root[data-direction="three"] .site-header .site-logo { height: 48px; }
+  :root[data-direction="three"] .site-header .site-dept { display: none; }
+}
+
+@media (max-width: 600px) {
+  :root[data-direction="three"] .site-header .site-logo { height: 44px; }
+  :root[data-direction="three"] :is(.header-v1, .header-v2, .header-v3) .site-header { padding-block: 18px !important; }
+}
+
+/* Editorial headlines and photo captions. */
+:root[data-direction="three"] :is(.site-hero, .hero-editorial, .demo-hero, .feature-card) {
+  border-radius: 0;
+  background: var(--t3-paper);
+  border-block: 1px solid var(--t3-rule);
+  color: var(--t3-ink);
+}
+
+:root[data-direction="three"] :is(.site-hero, .hero-editorial, .hero-wide, .demo-hero) :is(h1, h2) {
+  font-family: var(--t3-display);
+  font-size: clamp(28px, 4.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+:root[data-direction="three"] :is(.site-hero-copy, .hero-wide-copy, .hero-editorial) {
+  padding-inline: var(--t3-gutter);
+}
+
+:root[data-direction="three"] :is(.hero-editorial, .site-hero, .demo-hero, .feature-card, .cta-light, .faq-columns) .hero-kicker,
+:root[data-direction="three"] :is(.site-hero, .demo-hero, .feature-card) .badge {
+  background: transparent;
+  color: var(--t3-deep);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid var(--edu-brand-accent);
+  padding: 0 0 6px;
+  font-weight: 700;
+}
+
+:root[data-direction="three"] .hero-wide::after {
+  background: linear-gradient(90deg, rgb(9 28 20 / 96%), rgb(9 28 20 / 72%) 62%, rgb(9 28 20 / 18%));
+}
+
+@media (max-width: 760px) {
+  :root[data-direction="three"] .hero-wide::after {
+    background: linear-gradient(90deg, rgb(9 28 20 / 96%), rgb(9 28 20 / 68%));
+  }
+}
+
+:root[data-direction="three"] .hero-editorial-image img {
+  border-radius: 0;
+}
+
+:root[data-direction="three"] .hero-editorial-image span {
+  padding-top: 8px;
+  border-top: 1px solid var(--t3-rule);
+  color: var(--t3-muted);
+}
+
+/* Cards and links put the name and classification ahead of the action. */
+:root[data-direction="three"] :is(.content-card, .x-card, .x-feature, .news-tile) {
+  border: 1px solid var(--t3-rule);
+  border-bottom: 1px solid var(--t3-rule);
+  border-radius: 0;
+  background: #fff;
+  color: var(--t3-ink);
+  box-shadow: none;
+}
+
+:root[data-direction="three"] :is(.content-card img, .news-tile img, .feature-card img) {
+  border-radius: 0;
+}
+
+:root[data-direction="three"] :is(.content-card h3, .news-tile h3) {
+  font-family: var(--t3-display);
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.3;
+}
+
+:root[data-direction="three"] :is(.card-type, .news-tag, .editorial-list .badge) {
+  color: var(--t3-deep);
+  background: var(--t3-paper);
+  border-radius: 0;
+  padding: 3px 8px;
+  font-weight: 650;
+}
+
+:root[data-direction="three"] :is(.quicklinks, .compact-links, .editorial-list, .related) {
+  border-color: var(--t3-rule);
+  border-top: 2px solid var(--t3-deep);
+  background: #fff;
+}
+
+:root[data-direction="three"] .quicklinks > :is(a, button),
+:root[data-direction="three"] .related > :is(a, button) {
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid var(--t3-rule);
+  border-radius: 0;
+  background: #fff;
+  color: var(--t3-deep);
+  font-weight: 650;
+}
+
+:root[data-direction="three"] .compact-links > a:hover,
+:root[data-direction="three"] :is(.quicklinks, .related) > :is(a, button):hover {
+  background: var(--t3-paper);
+}
+
+:root[data-direction="three"] :is(.btn, .ocio-button, .ocio-button-light) {
+  border-radius: 0;
+}
+
+:root[data-direction="three"] .cta-band {
+  background: var(--t3-deep);
+  color: #fff;
+  border-inline-start: 4px solid var(--edu-brand-accent);
+  padding-inline: var(--t3-gutter);
+}
+
+:root[data-direction="three"] .cta-band p {
+  color: #fff;
+}
+
+:root[data-direction="three"] .cta-band .btn {
+  background: #fff;
+  color: var(--t3-deep);
+}
+
+:root[data-direction="three"] .cta-band .btn:hover {
+  background: var(--t3-paper);
+}
+
+:root[data-direction="three"] :is(.cta-light, .edu-callout, .inner-banner--plain, .tab-demo) {
+  background: var(--t3-paper);
+  border-radius: 0;
+}
+
+:root[data-direction="three"] :is(.cta-light, .inner-banner--plain) {
+  border-top: 2px solid var(--t3-deep);
+}
+
+/* Research figures, deadlines and core administrative information. */
+:root[data-direction="three"] :is(.stats, .x-stats, .x-stat-boxes) {
+  gap: 1px;
+  background: var(--t3-rule);
+  border: 1px solid var(--t3-rule);
+  border-top: 3px solid var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.stats, .x-stats, .x-stat-boxes) > * {
+  min-width: 0;
+  padding: clamp(12px, 3vw, 32px);
+  background: var(--t3-paper);
+  border: 0;
+  border-radius: 0;
+}
+
+:root[data-direction="three"] :is(.stats, .x-stats, .x-stat-boxes) strong {
+  display: block;
+  color: var(--t3-deep);
+  font-family: var(--t3-display);
+  font-size: clamp(26px, 5vw, 56px);
+  line-height: 1.05;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root[data-direction="three"] .stat span {
+  display: block;
+  margin-top: 8px;
+  color: var(--t3-muted);
+}
+
+:root[data-direction="three"] :is(.deadline-card, .contact-card, .notice-popup, .media-panel) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root[data-direction="three"] .deadline-card-date {
+  background: var(--t3-deep);
+}
+
+:root[data-direction="three"] .deadline-card-date strong {
+  font-family: var(--t3-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root[data-direction="three"] :is(.table-wrap table, .x-table, .facts) {
+  border-top: 2px solid var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.table-wrap, .x-table) thead th {
+  background: var(--t3-paper);
+  color: var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.file-row, .faq details, .article-pager a) {
+  border-color: var(--t3-rule);
+  border-radius: 0;
+}
+
+:root[data-direction="three"] .file-row:last-child {
+  border-bottom: 1px solid var(--t3-rule);
+}
+
+:root[data-direction="three"] .faq details[open] {
+  border-inline-start: 3px solid var(--edu-action-primary);
+  background: var(--t3-paper);
+}
+
+:root[data-direction="three"] :is(.tabs [role="tab"], .section-tabs a, .search-fields input, .search-fields select) {
+  border-radius: 0;
+}
+
+:root[data-direction="three"] .section-tabs a[aria-current] {
+  background: var(--t3-deep);
+  border-color: var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.resource-browser, .g-course-filter) .search-fields {
+  padding: clamp(12px, 2.5vw, 24px);
+  background: var(--t3-paper);
+  border-top: 2px solid var(--t3-deep);
+}
+
+:root[data-direction="three"] :is(.quote, .contact-band) {
+  border-inline-start: 4px solid var(--edu-brand-accent);
+  border-radius: 0;
+}
+
+:root[data-direction="three"] .quote p {
+  font-family: var(--t3-display);
+}
+
+:root[data-direction="three"] .site-footer {
+  background: var(--t3-deep);
+  color: #fff;
+  border-top: 3px solid var(--edu-brand-accent);
+}
+
+:root[data-direction="three"] :is(body, .site, .site *, .shell-site, .shell-site *, .specimen-pad, .specimen-pad *) {
+  font-family: var(--edu-font-body);
+}
+
+
+/* Shared type levels for Theme 3 components and department pages. */
+:root[data-direction="three"] :is(.site-title, .homepage-title, .site-hero h1, .site-hero h2, .hero-editorial h2) {
+  font-size: var(--t3-title-size);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+:root[data-direction="three"] :is(.site-section > h3, .rich h2, .article-copy h2, .faq-columns h2) {
+  font-size: var(--t3-section-size);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+:root[data-direction="three"] :is(.content-card h3, .news-tile h3, .rich h3) {
+  font-size: var(--t3-item-size);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+
+/* ==========================================================================
+   Direction A · Bold type (1130-T3-04, user choice 2026-11-30)
+   Refs: Aalto (Inter 700 at display sizes), UAL, The New School.
+   Black and white with EdUHK green for actions and the footer band, orange
+   for small markers only; Inter 400 body, 600 labels, 700 titles, 800 display;
+   square corners everywhere. Theme 3 only: Themes 1 and 2 never match.
+   ========================================================================== */
+:root[data-direction="three"] {
+  --t3-ink: #0b0b0b;
+  --t3-muted: #4d4d4d;
+  --t3-rule: #e3e3e3;
+  --t3-paper: #f3f3f1;
+  --t3-deep: #0b0b0b;
+  --t3-green: var(--edu-action-primary, #006437);
+  --t3-title-size: clamp(44px, 7.2vw, 112px);
+  --t3-section-size: clamp(30px, 3.6vw, 56px);
+  --t3-item-size: 22px;
+  --t3-body-size: 17px;
+  --t3-w-body: 400;
+  --t3-w-label: 600;
+  --t3-w-title: 700;
+  --t3-w-display: 800;
+}
+:root[data-direction="three"] :is(.site-title, .homepage-title, .site-hero h1, .site-hero h2, .hero-editorial h2, .hero-wide h2, .demo-hero h2) {
+  font-size: var(--t3-title-size);
+  font-weight: var(--t3-w-display);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+:root[data-direction="three"] :is(.site-section > h3, .rich h2, .article-copy h2, .faq-columns h2, .cta-light h2, .feature-card h2) {
+  font-size: var(--t3-section-size);
+  font-weight: var(--t3-w-display);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+:root[data-direction="three"] :is(.content-card h3, .news-tile h3, .rich h3, .cta-band h3) {
+  font-size: var(--t3-item-size);
+  font-weight: var(--t3-w-title);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+:root[data-direction="three"] :is(.site-nav span, .site-nav a) { font-size: 15px; font-weight: 700; }
+:root[data-direction="three"] :is(.header-v1, .header-v2) { border-top: 0; }
+:root[data-direction="three"] :is(.header-v1, .header-v2) .site-nav { background: #fff; border-top: 1px solid var(--t3-ink); border-bottom: 1px solid var(--t3-ink); }
+:root[data-direction="three"] :is(.hero-editorial, .hero-wide, .site-hero, .demo-hero) .hero-kicker,
+:root[data-direction="three"] :is(.card-type, .news-tag) {
+  color: var(--t3-ink); background: transparent; border: 0; padding: 0;
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+:root[data-direction="three"] :is(.site-hero, .hero-editorial, .demo-hero) { background: #fff; border-block: 0; }
+/* Dark photo cards (Aalto): photo flush on top, black body, white type. */
+:root[data-direction="three"] :is(.content-card, .news-tile) { background: var(--t3-ink); color: #fff; border: 0; }
+:root[data-direction="three"] :is(.content-card, .news-tile) :is(h3, p, small, a, span) { color: #fff; }
+:root[data-direction="three"] :is(.btn, .ocio-button) { border-radius: 0; font-weight: 700; }
+:root[data-direction="three"] .btn.secondary { background: #fff; color: var(--t3-ink); border: 2px solid var(--t3-ink); }
+:root[data-direction="three"] :is(.stats, .x-stats, .x-stat-boxes) { border-top-color: var(--t3-ink); }
+:root[data-direction="three"] :is(.stats, .x-stats, .x-stat-boxes) strong { font-weight: var(--t3-w-display); letter-spacing: -.04em; color: var(--t3-ink); }
+:root[data-direction="three"] .site-footer { background: var(--t3-green); border-top: 0; }
+/* Dark cards: chips stay black on white; links and their arrows turn white with a visible underline. */
+:root[data-direction="three"] :is(.content-card, .news-tile) :is(.badge, .card-type, .news-tag) { color: var(--t3-ink); background: #fff; }
+:root[data-direction="three"] :is(.content-card, .news-tile) .card-body a:not(.btn),
+:root[data-direction="three"] :is(.content-card, .news-tile) a:not(.btn) { color: #fff; text-decoration-color: rgb(255 255 255 / 60%); }
+:root[data-direction="three"] :is(.content-card, .news-tile) .link-icon { color: #fff; }
+:root[data-direction="three"] :is(.content-card, .news-tile) :is(.link-button, .date-block) { color: #fff; }
+:root[data-direction="three"] :is(.content-card, .news-tile) .link-button { font-weight: 700; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 60%); text-underline-offset: .22em; }
+:root[data-direction="three"] :is(.content-card, .news-tile) .date-block { font-weight: 800; letter-spacing: -.03em; }
+:root[data-direction="three"] :is(.content-card, .news-tile) :focus-visible { outline-color: var(--edu-brand-accent, #f06423); }
+
+/* Type scale, step 2 (1130-T3-05): smaller and lighter titles in the library specimens too; 800 for figures only. */
+:root[data-direction="three"] {
+  --t3-title-size: clamp(34px, 3.9vw, 56px);
+  --t3-section-size: clamp(24px, 2.2vw, 32px);
+  --t3-item-size: 20px;
+}
+:root[data-direction="three"] :is(.site-title, .homepage-title, .site-hero h1, .site-hero h2, .hero-editorial h2, .hero-wide h2, .demo-hero h2) { font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+:root[data-direction="three"] :is(.site-section > h3, .rich h2, .article-copy h2, .faq-columns h2, .cta-light h2, .feature-card h2) { font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+
+/* 1216-T3-HOVER-FILL: neutral feedback for light shortcut/related actions. */
+:root[data-direction="three"] :is(.quicklinks,.compact-links,.related):not(:where([data-variant="c"],[data-variant="c"] *,.dark,.dark *,.site-nav *,.header-v2 *,.t3-hero *,.lml-compact-footer *,.fh-footer *)) > a[href]{transition:background-color 180ms ease}
+:root[data-direction="three"] :is(.quicklinks,.compact-links,.related):not(:where([data-variant="c"],[data-variant="c"] *,.dark,.dark *,.site-nav *,.header-v2 *,.t3-hero *,.lml-compact-footer *,.fh-footer *)) > a[href]:focus-visible{background-color:var(--t3-rule,#e3e3e3)}
+@media(hover:hover) and (pointer:fine){:root[data-direction="three"] :is(.quicklinks,.compact-links,.related):not(:where([data-variant="c"],[data-variant="c"] *,.dark,.dark *,.site-nav *,.header-v2 *,.t3-hero *,.lml-compact-footer *,.fh-footer *)) > a[href]:hover{background-color:var(--t3-rule,#e3e3e3)}}
+@media(prefers-reduced-motion:reduce){:root[data-direction="three"] :is(.quicklinks,.compact-links,.related):not(:where([data-variant="c"],[data-variant="c"] *,.dark,.dark *,.site-nav *,.header-v2 *,.t3-hero *,.lml-compact-footer *,.fh-footer *)) > a[href]{transition:none}}
