@@ -111,37 +111,6 @@ $$('[data-reveal], [data-open]').forEach(part => {
   else seen.observe(part);
 });
 
-// About heading: words light up while scrolling. The round photo drifts slightly.
-const heading = $('[data-words]');
-if (heading) {
-  const round = $('.about__round');
-  [...heading.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).forEach(node => {
-    node.replaceWith(...node.textContent.split(/(\s+)/).filter(Boolean).map(part => {
-      if (!part.trim()) return part;
-      const word = document.createElement('span');
-      word.textContent = part;
-      return word;
-    }));
-  });
-  const words = [...heading.children];
-  let queued = false;
-  function onScroll() {
-    queued = false;
-    const lit = (innerHeight * .95 - heading.getBoundingClientRect().top) / (innerHeight * .4) * words.length;
-    words.forEach((word, i) => word.classList.toggle('is-dim', !calm.matches && i >= lit));
-    const box = round.parentElement.getBoundingClientRect();
-    if (calm.matches || box.top > innerHeight || box.bottom < 0) return;
-    round.style.setProperty('--drift', `${((box.top + box.height / 2) / innerHeight - .5) * 60}px`);
-  }
-  addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(onScroll);
-  }, {passive: true});
-  addEventListener('resize', onScroll);
-  onScroll();
-}
-
 // Search, using the existing LML search index.
 const dialog = $('#search');
 const form = $('[data-search-form]', dialog);
